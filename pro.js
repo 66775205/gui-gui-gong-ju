@@ -22,9 +22,9 @@
     xianyuUrl: '',               // 例如 'https://m.tb.cn/xxxx'
 
     prices: [
-      { label: '月卡', days: 30,   price: '9.9 元' },
-      { label: '年卡', days: 365,  price: '29.9 元' },
-      { label: '永久', days: 36500, price: '68 元' }
+      { label: '月卡', days: 30,   price: '0.01 元' },
+      { label: '年卡', days: 365,  price: '0.1 元' },
+      { label: '永久', days: 36500, price: '0.5 元' }
     ],
 
     goodsUrl: './goods.json',                       // 带货配置
