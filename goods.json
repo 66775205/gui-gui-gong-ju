@@ -1,0 +1,126 @@
+{
+  "note": "带货配置：把淘宝联盟 / 京东联盟 / 多多进宝 的推广链接填到 items 里对应饵型的 url；url 留空时显示「搜同款」（打开淘宝搜索，不产生佣金）。label 是搜索关键词，hint 是卡片上小字提示。",
+  "searchPrefix": "https://s.taobao.com/search?q=",
+  "items": {
+    "minnow": {
+      "label": "米诺 路亚 悬浮",
+      "url": "",
+      "hint": "7–9cm 悬浮/慢沉款"
+    },
+    "jerkbait": {
+      "label": "悬停米诺 路亚",
+      "url": "",
+      "hint": "抽停型，注意悬停时间"
+    },
+    "pencil": {
+      "label": "铅笔 波扒 路亚",
+      "url": "",
+      "hint": "水面之字搜索"
+    },
+    "popper": {
+      "label": "波爬 水面系 路亚",
+      "url": "",
+      "hint": "杯口造水声"
+    },
+    "frog": {
+      "label": "雷蛙 路亚",
+      "url": "",
+      "hint": "草区防挂"
+    },
+    "crank": {
+      "label": "摇滚小胖子 路亚",
+      "url": "",
+      "hint": "按舌板选下潜深度"
+    },
+    "vib": {
+      "label": "VIB 颤泳饵 路亚",
+      "url": "",
+      "hint": "远投数秒下沉"
+    },
+    "spoon": {
+      "label": "勺型亮片 路亚",
+      "url": "",
+      "hint": "轻量款适合溪流"
+    },
+    "spinner": {
+      "label": "旋转亮片 路亚",
+      "url": "",
+      "hint": "注意叶片转速"
+    },
+    "spinnerbait": {
+      "label": "复合旋转亮片 路亚",
+      "url": "",
+      "hint": "草边搜索"
+    },
+    "buzzbait": {
+      "label": "蜂鸣饵 路亚",
+      "url": "",
+      "hint": "保持叶片出水"
+    },
+    "soft": {
+      "label": "软虫 软饵 路亚",
+      "url": "",
+      "hint": "按钩型选尺寸"
+    },
+    "jighead": {
+      "label": "铅头钩 软饵 路亚",
+      "url": "",
+      "hint": "按水深选克重"
+    },
+    "metaljig": {
+      "label": "铁板 金属饵 路亚",
+      "url": "",
+      "hint": "按风流水深选克重"
+    },
+    "micro": {
+      "label": "微物饵 路亚",
+      "url": "",
+      "hint": "配轻量装备"
+    },
+    "blade": {
+      "label": "平振亮片 路亚",
+      "url": "",
+      "hint": "深水慢速搜索"
+    },
+    "swimbait": {
+      "label": "泳饵 路亚",
+      "url": "",
+      "hint": "匹配当地饵鱼"
+    },
+    "tailspin": {
+      "label": "旋尾亮片 路亚",
+      "url": "",
+      "hint": "小体积高比重"
+    },
+    "spintail": {
+      "label": "旋尾软饵 路亚",
+      "url": "",
+      "hint": "按铅头调水层"
+    },
+    "wacky": {
+      "label": "Wacky 无铅虫 路亚",
+      "url": "",
+      "hint": "自由下沉"
+    },
+    "crappie": {
+      "label": "小型软虫 路亚",
+      "url": "",
+      "hint": "轻铅头小幅抖动"
+    },
+    "swimbait_soft": {
+      "label": "软式泳饵 路亚",
+      "url": "",
+      "hint": "中等底层"
+    },
+    "frog_soft": {
+      "label": "软蛙 路亚",
+      "url": "",
+      "hint": "贴草面拖动"
+    },
+    "walkingdog": {
+      "label": "之字狗 水面系 路亚",
+      "url": "",
+      "hint": "低竿尖连续短抽"
+    }
+  }
+}
