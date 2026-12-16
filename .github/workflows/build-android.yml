@@ -18,6 +18,9 @@ on:
       - 'fish-photos-clean/**'
       - 'rig-photos-clean/**'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,6 +36,13 @@ jobs:
       - uses: android-actions/setup-android@v4
       - name: Prepare Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compute version
+        id: version
+        run: |
+          CODE=$((100 + GITHUB_RUN_NUMBER))
+          NAME="1.4.${GITHUB_RUN_NUMBER}"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
       - name: Restore signing key
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -48,6 +58,8 @@ jobs:
         env:
           ANDROID_KEYSTORE_PATH: release.p12
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          APP_VERSION_CODE: ${{ steps.version.outputs.code }}
+          APP_VERSION_NAME: ${{ steps.version.outputs.name }}
         run: gradle -p android-app --no-daemon assembleRelease
       - name: Verify APK signature
         run: |
@@ -57,3 +69,12 @@ jobs:
           name: yeluzhinan-android-apk
           path: android-app/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+      - name: Create GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: android-v${{ steps.version.outputs.code }}
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          cp android-app/app/build/outputs/apk/release/app-release.apk yeluzhinan-android.apk
+          gh release create "$TAG" yeluzhinan-android.apk --title "野路指南 $VERSION" --notes "自动构建：$VERSION（versionCode ${{ steps.version.outputs.code }}）"
